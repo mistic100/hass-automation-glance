@@ -44,9 +44,9 @@ export async function loadIcons(hass: HomeAssistant, automation: AutomationConfi
         condition: [],
     };
 
-    toLoad.trigger = listTriggerDomains(automation).filter(domain => !loadedIcons.trigger[domain]);
+    toLoad.trigger = listTriggerDomains(automation.triggers).filter(domain => !loadedIcons.trigger[domain]);
     if (showConditions) {
-        toLoad.condition = listConditionsDomains(automation).filter(domain => !loadedIcons.condition[domain]);
+        toLoad.condition = listConditionsDomains(automation.conditions).filter(domain => !loadedIcons.condition[domain]);
     }
 
     for (let [category, integrations] of Object.entries(toLoad)) {

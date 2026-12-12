@@ -82,9 +82,9 @@ export async function loadTranslations(hass: HomeAssistant, automation: Automati
         condition: [],
     };
 
-    toLoad.trigger = listTriggerDomains(automation).filter(domain => !loadedTranslations.trigger[domain]);
+    toLoad.trigger = listTriggerDomains(automation.triggers).filter(domain => !loadedTranslations.trigger[domain]);
     if (showConditions) {
-        toLoad.condition = listConditionsDomains(automation).filter(domain => !loadedTranslations.condition[domain]);
+        toLoad.condition = listConditionsDomains(automation.conditions).filter(domain => !loadedTranslations.condition[domain]);
     }
 
     for (let [category, integrations] of Object.entries(toLoad)) {

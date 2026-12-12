@@ -1,6 +1,6 @@
 import { HomeAssistant } from 'custom-card-helpers';
 import { localize } from './localize';
-import { AutomationConfig } from './types';
+import { AutomationCondition, AutomationTrigger } from './types';
 
 export function versionCompare(a: string, b: string): 0 | -1 | 1 {
     const partsA = a.split('.').map(Number);
@@ -35,8 +35,8 @@ export function getEntityNameHex(hass: HomeAssistant, id: string): string {
     }
 }
 
-export function listTriggerDomains(automation: AutomationConfig): string[] {
-    const triggerDomains = automation.triggers
+export function listTriggerDomains(triggers: AutomationTrigger[]): string[] {
+    const triggerDomains = triggers
         .map(item => item.trigger)
         .filter(trigger => trigger.includes('.'))
         .map(trigger => trigger.split('.').shift() as string);
@@ -44,11 +44,16 @@ export function listTriggerDomains(automation: AutomationConfig): string[] {
     return [...new Set(triggerDomains)];
 }
 
-export function listConditionsDomains(automation: AutomationConfig): string[] {
-    const conditionDomains = automation.conditions
-        .map(item => item.condition)
-        .filter(condition => condition.includes('.'))
-        .map(condition => condition.split('.').shift() as string);
+export function listConditionsDomains(conditions: AutomationCondition[]): string[] {
+    const conditionDomains = conditions
+        .flatMap(item => {
+            if (['and', 'or', 'not'].includes(item.condition)) {
+                return listConditionsDomains(item.conditions  ?? []);
+            } else if (item.condition.includes('.')) {
+                return item.condition.split('.').shift();
+            }
+        })
+        .filter(domain => domain !== undefined);
 
     return [...new Set(conditionDomains)];
 }
