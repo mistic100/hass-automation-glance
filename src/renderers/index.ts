@@ -15,7 +15,7 @@ import { renderTrigger } from './trigger';
 import { renderZone } from './zone';
 
 export const RENDERERS: Record<string, RenderFn> = {
-    _: (hass, trigger) => localize(hass, 'errors.unsupportedDomain', { domain: trigger.trigger ?? trigger.condition }),
+    _: (hass, trigger) => localize('errors.unsupportedDomain', { domain: trigger.trigger ?? trigger.condition }),
     calendar: renderCalendar,
     conversation: renderConversation,
     device: renderDevice,

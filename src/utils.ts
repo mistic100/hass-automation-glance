@@ -23,7 +23,7 @@ export function getEntityName(hass: HomeAssistant, entityId: string): string {
     if (entity) {
         return entity.attributes?.friendly_name ?? entityId;
     } else {
-        return localize(hass, 'errors.unknownEntity', { entity: entityId });
+        return localize('errors.unknownEntity', { entity: entityId });
     }
 }
 
@@ -31,7 +31,7 @@ export function getEntityNameHex(hass: HomeAssistant, id: string): string {
     if (window.automationGlanceEntities?.[id]) {
         return getEntityName(hass, window.automationGlanceEntities[id]);
     } else {
-        return localize(hass, 'errors.unknownEntity', { entity: id });
+        return localize('errors.unknownEntity', { entity: id });
     }
 }
 
@@ -48,7 +48,7 @@ export function listConditionsDomains(conditions: AutomationCondition[]): string
     const conditionDomains = conditions
         .flatMap(item => {
             if (['and', 'or', 'not'].includes(item.condition)) {
-                return listConditionsDomains(item.conditions  ?? []);
+                return listConditionsDomains(item.conditions ?? []);
             } else if (item.condition.includes('.')) {
                 return item.condition.split('.').shift();
             }
@@ -108,11 +108,11 @@ export function formatFor(hass: HomeAssistant, triggerFor: string | { hours?: nu
         if (!triggerFor.hours && !triggerFor.minutes && !triggerFor.seconds) {
             return '';
         }
-        return localize(hass, 'triggers.for', {
+        return localize('triggers.for', {
             for: formatTime(0, triggerFor.hours ?? 0, triggerFor.minutes ?? 0, triggerFor.seconds ?? 0)
         });
     } else if (triggerFor && !/^0+:0+:0+$/.test(triggerFor)) {
-        return localize(hass, 'triggers.for', {
+        return localize('triggers.for', {
             for: triggerFor,
         });
     } else {

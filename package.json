@@ -8,8 +8,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --minify --outfile=dist/automation-glance.js",
-    "watch": "esbuild src/index.ts --bundle --watch --outfile=dist/automation-glance.js"
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
   },
   "dependencies": {
     "custom-card-helpers": "^2.2.1",

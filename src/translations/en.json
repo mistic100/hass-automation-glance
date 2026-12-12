@@ -40,5 +40,12 @@
             "leave": "{person} leaves {zone}",
             "in": "{person} is in {zone}"
         }
+    },
+    "conditions": {
+        "group": {
+            "and": "If {count} {count, plural,\n one {condition matches}\n other {conditions match}\n}",
+            "not": "If {count, plural,\n one {1 condition does not match}\n other {none of {count} conditions match}\n}",
+            "or": "If any of {count} {count, plural,\n  one {condition}\n other {conditions}\n} matches"
+        }
     }
 }

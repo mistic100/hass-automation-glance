@@ -2,6 +2,7 @@ import { HomeAssistant } from 'custom-card-helpers';
 import { css, html, LitElement, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { getIcon, ICONS } from '../icons';
+import { localize } from '../localize';
 import { RENDERERS } from '../renderers';
 import { renderGeneric } from '../renderers/generic';
 import { AutomationCondition, AutomationConfig, AutomationGlanceConfig, AutomationTrigger, RenderFn } from '../types';
@@ -39,6 +40,7 @@ class AbstractAutomationBadges extends LitElement {
 
         ha-badge {
             --ha-font-weight-medium: normal;
+            --ha-badge-icon-size: 24px;
 
             ha-icon {
                 margin-left: -4px;
@@ -89,7 +91,7 @@ class AbstractAutomationBadges extends LitElement {
                     ></automation-glance-condition-status>    
                 ` : ''}
 
-                <ha-icon .icon=${icon}></ha-icon>
+                <ha-icon slot="icon" .icon=${icon}></ha-icon>
 
                 ${content ? html`<span>${content}</span>` : ''}
             </ha-badge>
@@ -156,11 +158,7 @@ export class AutomationGlanceConditions extends AbstractAutomationBadges {
         }
 
         .bloc {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: var(--ha-space-2);
-            padding: var(--ha-space-1);
+            padding: var(--ha-space-2);
             border-width: var(--ha-card-border-width, 1px);
             border-style: solid;
             border-color: var(--ha-card-border-color,var(--divider-color, #e0e0e0));
@@ -177,17 +175,36 @@ export class AutomationGlanceConditions extends AbstractAutomationBadges {
                     background: var(--primary-background-color);
                 }
             }
+
+            .bloc-header {
+                flex: none;
+                width: 100%;
+                display: flex;
+                gap: var(--ha-space-2);
+                align-items: center;
+                margin-bottom: var(--ha-space-1);
+            }
+
+            .bloc-content {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: var(--ha-space-2);
+                border-left: 2px solid var(--ha-color-border-neutral-quiet);
+                margin-left: calc(var(--ha-space-1) + 8px);
+                padding-left: var(--ha-space-2);
+            }
         }
 
         .leading-icon-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-left: var(--ha-space-1);
             padding: var(--ha-space-1);
             background-color: var(--ha-color-fill-neutral-loud-resting);
             border-radius: var(--ha-border-radius-md);
             transform: rotate(45deg);
+            width: 18px;
 
             ha-icon {
                 --mdc-icon-size: 18px;
@@ -227,10 +244,15 @@ export class AutomationGlanceConditions extends AbstractAutomationBadges {
 
                     return html`
                         <div class="bloc">
-                            <div class="leading-icon-wrapper">
-                                <ha-icon .icon=${icon}></ha-icon>
+                            <div class="bloc-header">
+                                <div class="leading-icon-wrapper">
+                                    <ha-icon .icon=${icon}></ha-icon>
+                                </div>
+                                ${condition.alias ?? localize('conditions.group.' + condition.condition, { count: condition.conditions?.length ?? 0 })}
                             </div>
-                            ${this.renderConditions(condition.conditions, id)}
+                            <div class="bloc-content">
+                                ${this.renderConditions(condition.conditions ?? [], id)}
+                            </div>
                         </div>
                     `;
                 } else {

@@ -13,16 +13,16 @@ export const renderSun: RenderFn = (hass, trigger) => {
 
     // for conditions
     if (trigger.after) {
-        content += localize(hass, 'triggers.time.after', {
+        content += localize('triggers.time.after', {
             after: hass.localize(`component.sun.triggers.${trigger.after}.name`),
         });
         content += formatOffset(trigger.after_offset);
     }
     if (trigger.before) {
         if (trigger.after) {
-            content += localize(hass, 'triggers.and');
+            content += localize('triggers.and');
         }
-        content += localize(hass, 'triggers.time.before', {
+        content += localize('triggers.time.before', {
             before: hass.localize(`component.sun.triggers.${trigger.before}.name`),
         });
         content += formatOffset(trigger.before_offset);

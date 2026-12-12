@@ -1,7 +1,7 @@
 import { HomeAssistant } from 'custom-card-helpers';
-import { LitElement, css, html, nothing } from 'lit';
+import { LitElement, PropertyValues, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { localize } from '../localize';
+import { localize, setLang } from '../localize';
 import { AutomationGlanceConfig } from '../types';
 import { versionCompare } from '../utils';
 
@@ -29,6 +29,12 @@ export class AutomationGlanceCard extends LitElement {
 
         if (versionCompare(this.hass.config.version, '2026.6.0') < 0) {
             this.config.showConditionStatus = false;
+        }
+    }
+
+    protected willUpdate(changedProps: PropertyValues): void {
+        if (changedProps.has("hass") && this.hass) {
+            setLang(this.hass.locale?.language || this.hass.language || navigator.language.slice(0, 2));
         }
     }
 
@@ -61,10 +67,10 @@ export class AutomationGlanceCard extends LitElement {
 
     setConfig(config: AutomationGlanceConfig) {
         if (!config.entity?.length) {
-            throw new Error(localize(null, 'errors.missingEntity'));
+            throw new Error(localize('errors.missingEntity'));
         }
         if (config.entity.some(id => !id.startsWith('automation.'))) {
-            throw new Error(localize(null, 'errors.invalidEntity'));
+            throw new Error(localize('errors.invalidEntity'));
         }
 
         this.config = {
@@ -96,7 +102,7 @@ export class AutomationGlanceCard extends LitElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: localize(null, 'config.labels.displayOptions'),
+                    title: localize('config.labels.displayOptions'),
                     flatten: true,
                     schema: [
                         {
@@ -124,7 +130,7 @@ export class AutomationGlanceCard extends LitElement {
                     'showId',
                     'showTooltip',
                 ].includes(schema.name)) {
-                    return localize(null, 'config.labels.' + schema.name);
+                    return localize('config.labels.' + schema.name);
                 }
             },
         };

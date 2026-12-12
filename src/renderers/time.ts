@@ -27,25 +27,25 @@ export const renderTime: RenderFn = (hass, trigger) => {
     // for conditions
     if (trigger.after) {
         if (isEntityId(trigger.after)) {
-            content += localize(hass, 'triggers.time.after', {
+            content += localize('triggers.time.after', {
                 after: getEntityName(hass, trigger.after),
             });
         } else {
-            content += localize(hass, 'triggers.time.after', {
+            content += localize('triggers.time.after', {
                 after: trigger.after,
             });
         }
     }
     if (trigger.before) {
         if (trigger.after) {
-            content += localize(hass, 'triggers.and');
+            content += localize('triggers.and');
         }
         if (isEntityId(trigger.before)) {
-            content += localize(hass, 'triggers.time.before', {
+            content += localize('triggers.time.before', {
                 before: getEntityName(hass, trigger.before),
             });
         } else {
-            content += localize(hass, 'triggers.time.before', {
+            content += localize('triggers.time.before', {
                 before: trigger.before,
             });
         }
@@ -54,9 +54,9 @@ export const renderTime: RenderFn = (hass, trigger) => {
     if (trigger.weekday) {
         const weekdays = castArray(trigger.weekday);
         if (weekdaysEqual(weekdays, WORKDAYS)) {
-            content += ` (${localize(hass, 'triggers.time.workdays')})`;
+            content += ` (${localize('triggers.time.workdays')})`;
         } else if (weekdaysEqual(weekdays, WEEKEND)) {
-            content += ` (${localize(hass, 'triggers.time.weekend')})`;
+            content += ` (${localize('triggers.time.weekend')})`;
         } else if (!weekdaysEqual(weekdays, WEEK)) {
             content += ` (${castArray(trigger.weekday)
                 .map(weekday => localizeWeekday(hass, weekday))

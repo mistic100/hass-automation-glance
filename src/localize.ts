@@ -1,7 +1,8 @@
-import { HomeAssistant } from 'custom-card-helpers';
+import { HomeAssistant, LocalizeFunc, Resources } from 'custom-card-helpers';
 import { HassEntity } from 'home-assistant-js-websocket';
-import * as en from './translations/en.json';
-import * as fr from './translations/fr.json';
+import IntlMessageFormat from 'intl-messageformat';
+import en from './translations/en.json';
+import fr from './translations/fr.json';
 import { AutomationConfig } from './types';
 import { listConditionsDomains, listTriggerDomains } from './utils';
 
@@ -10,29 +11,25 @@ const languages: Record<string, any> = {
     fr,
 };
 
+let _cache = {};
+let _lang = navigator.language.slice(0, 2);
+let _localize = computeLocalize(_cache, _lang, languages);
+
+export function setLang(lang: string) {
+    if (!languages[lang]) {
+        lang = 'en';
+    }
+    if (_lang !== lang) {
+        _lang = lang;
+        _localize = computeLocalize(_cache, _lang, languages);
+    }
+};
+
 /**
  * Used to access translations specific to the card
  */
-export function localize(hass: HomeAssistant, key: string, params: Record<string, any> = {}): string {
-    const lang = hass?.language ?? navigator.language.slice(0, 2);
-
-    let translated: string;
-    try {
-        translated = key.split('.').reduce((k, i) => k[i], languages[lang]);
-    } catch {
-        try {
-            translated = key.split('.').reduce((k, i) => k[i], languages['en']);
-        } catch {
-            console.warn(`Missing translation for ${key}`);
-            translated = key;
-        }
-    }
-
-    Object.entries(params).forEach(([search, replace]) => {
-        translated = translated.replace(new RegExp(`\\{${search}\\}`), replace);
-    });
-
-    return translated;
+export function localize(key: string, params: Record<string, any> = {}): string {
+    return _localize(key, params);
 }
 
 export function localizeWeekday(hass: HomeAssistant, weekday: string): string {
@@ -90,7 +87,7 @@ export async function loadTranslations(hass: HomeAssistant, automation: Automati
     for (let [category, integrations] of Object.entries(toLoad)) {
         if (integrations.length) {
             // console.log(`Load translations ${category} ${integrations}`);
-            
+
             for (const integration of integrations) {
                 // @ts-ignore
                 await hass.loadBackendTranslation(category + 's', integration);
@@ -99,3 +96,74 @@ export async function loadTranslations(hass: HomeAssistant, automation: Automati
         }
     }
 }
+
+// https://github.com/custom-cards/custom-card-helpers/blob/master/src/translations/localize.ts
+// custom-card-helpers does not export it for some reason...
+
+interface FormatType {
+    [format: string]: any;
+}
+
+interface FormatsType {
+    number: FormatType;
+    date: FormatType;
+    time: FormatType;
+}
+
+function computeLocalize(
+    cache: any,
+    language: string,
+    resources: Resources,
+    formats?: FormatsType
+): LocalizeFunc {
+    // Everytime any of the parameters change, invalidate the strings cache.
+    cache._localizationCache = {};
+
+    return (key, ...args) => {
+        if (!key || !resources || !language || !resources[language]) {
+            return "";
+        }
+
+        // Cache the key/value pairs for the same language, so that we don't
+        // do extra work if we're just reusing strings across an application.
+        const translatedValue = resources[language][key];
+
+        if (!translatedValue) {
+            return "";
+        }
+
+        const messageKey = key + translatedValue;
+        let translatedMessage = cache._localizationCache[messageKey] as
+            | IntlMessageFormat
+            | undefined;
+
+        if (!translatedMessage) {
+            try {
+                translatedMessage = new IntlMessageFormat(
+                    translatedValue,
+                    language,
+                    formats
+                );
+            } catch (err: any) {
+                return "Translation error: " + err.message;
+            }
+            cache._localizationCache[messageKey] = translatedMessage;
+        }
+
+        let argObject = {};
+        if (args.length === 1 && typeof args[0] === "object") {
+            argObject = args[0];
+        } else {
+            for (let i = 0; i < args.length; i += 2) {
+                // @ts-ignore
+                argObject[args[i]] = args[i + 1];
+            }
+        }
+
+        try {
+            return translatedMessage.format<string>(argObject) as string;
+        } catch (err: any) {
+            return "Translation " + err;
+        }
+    };
+};

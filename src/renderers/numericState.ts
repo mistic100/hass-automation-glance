@@ -15,25 +15,25 @@ export const renderNumericState: RenderFn = (hass, trigger) => {
 
     if (trigger.above) {
         if (isEntityId(trigger.above)) {
-            content += localize(hass, 'triggers.numeric_state.above', {
+            content += localize('triggers.numeric_state.above', {
                 above: getEntityName(hass, trigger.above)
             }); 
         } else {
-            content += localize(hass, 'triggers.numeric_state.above', {
+            content += localize('triggers.numeric_state.above', {
                 above: trigger.above
             });
         }
     }
     if (trigger.below) {
         if (trigger.above) {
-            content += localize(hass, 'triggers.and');
+            content += localize('triggers.and');
         }
         if (isEntityId(trigger.below)) {
-            content += localize(hass, 'triggers.numeric_state.below', {
+            content += localize('triggers.numeric_state.below', {
                 below: getEntityName(hass, trigger.below)
             }); 
         } else {
-            content += localize(hass, 'triggers.numeric_state.below', {
+            content += localize('triggers.numeric_state.below', {
                 below: trigger.below
             });
         }

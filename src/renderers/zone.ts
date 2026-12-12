@@ -8,7 +8,7 @@ export const renderZone: RenderFn = (hass, trigger) => {
 
     // for triggers
     if (trigger.event) {
-        return localize(hass, 'triggers.zone.' + trigger.event, {
+        return localize('triggers.zone.' + trigger.event, {
             person,
             zone,
         });
@@ -16,7 +16,7 @@ export const renderZone: RenderFn = (hass, trigger) => {
 
     // for conditions
     if (trigger.condition) {
-        return localize(hass, 'triggers.zone.in', {
+        return localize('triggers.zone.in', {
             person,
             zone,
         });

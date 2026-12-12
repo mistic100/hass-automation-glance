@@ -10,7 +10,7 @@ window.customCards.push({
     type: 'automation-glance',
     name: 'Automation Glance',
     preview: false,
-    description: localize(null, 'config.description'),
+    description: localize('config.description'),
     documentationURL: 'https://github.com/mistic100/hass-automation-glance',
     getEntitySuggestion: (hass, entityId) => {
         if (entityId.split('.')[0] !== 'automation') {

@@ -113,7 +113,7 @@ export class AutomationGlanceItem extends LitElement {
 
         } catch (err) {
             console.error(err);
-            this.error = localize(this.hass, 'errors.fetchError');
+            this.error = localize('errors.fetchError');
             this.automation = null;
             this.#currentId = null;
         }

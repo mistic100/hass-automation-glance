@@ -40,5 +40,12 @@
             "leave": "{person} sort de {zone}",
             "in": "{person} est dans {zone}"
         }
+    },
+    "conditions": {
+        "group": {
+            "and": "Si {count, plural,\n one {la condition est satisfaite}\n other {les {count} conditions sont satisfaites}\n}",
+            "not": "Si {count, plural,\n one {la condition n'est pas satisfaite}\n other {aucune des {count} conditions n'est satisfaite}\n}",
+            "or":  "Si {count, plural,\n one {la condition}\n other {l'une des {count} conditions}\n} est satisfaite"
+        }
     }
 }
