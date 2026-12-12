@@ -56,36 +56,52 @@ export class AutomationGlanceConditionStatus extends LitElement {
         );
     }
 
+    private get _icon() {
+        switch (this.state) {
+        case "pass":
+            return "mdi:check-circle";
+        case "fail":
+            return "mdi:close-circle";
+        case "invalid":
+            return "mdi:alert-circle";
+        default:
+            return "mdi:help-circle";
+        }
+    }
+
     // copied from https://github.com/home-assistant/frontend/blob/dev/src/components/automation/ha-automation-row-live-test.ts
     static styles = css`
         :host {
             position: absolute;
-            top: -5px;
-            inset-inline-end: -5px;
+            top: -8px;
+            inset-inline-end: -8px;
             display: inline-block;
         }
         #indicator {
-            width: 10px;
-            height: 10px;
+            width: 16px;
+            height: 16px;
+            display: grid;
+            place-items: center;
             border-radius: var(--ha-border-radius-circle);
-            border: var(--ha-border-width-md) solid;
-            box-sizing: border-box;
             background-color: var(--card-background-color);
-            box-shadow: 0 0 0 2px var(--card-background-color);
             transition: all var(--ha-animation-duration-normal) ease-in-out;
         }
+        #indicator ha-icon {
+            width: 16px;
+            height: 16px;
+            --mdc-icon-size: 16px;
+        }
         :host([state="pass"]) #indicator {
-            background-color: var(--ha-color-green-60);
-            border-color: var(--ha-color-green-60);
+            color: var(--ha-color-green-60);
         }
         :host([state="fail"]) #indicator {
-            border-color: var(--ha-color-orange-60);
+            color: var(--ha-color-orange-60);
         }
         :host([state="invalid"]) #indicator {
-            border-color: var(--ha-color-red-60);
+            color: var(--ha-color-red-60);
         }
         :host([state="unknown"]) #indicator {
-            border-color: var(--ha-color-neutral-60);
+            color: var(--ha-color-neutral-60);
         }
     `;
 
@@ -95,7 +111,9 @@ export class AutomationGlanceConditionStatus extends LitElement {
                 id="indicator"
                 role="status"
                 tabindex="0"
-            ></div>
+            >
+                <ha-icon .icon=${this._icon}></ha-icon>    
+            </div>
         `;
     }
 
