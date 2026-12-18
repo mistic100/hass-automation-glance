@@ -2,12 +2,12 @@
     "config": {
         "description": "Affiche les détails des automatisations.",
         "labels": {
-            "displayOptions": "Options d'affichage",
-            "showToggle": "Bouton de bascule d'état",
-            "showDescription": "Description de l'automatisation",
             "showConditions": "Conditions de l'automatisation",
             "showConditionStatus": "Statut des conditions",
+            "showDescription": "Description de l'automatisation",
             "showId": "ID du déclencheur",
+            "showLabels": "Etiquettes  de l'automatisation",
+            "showToggle": "Bouton de bascule d'état",
             "showTooltip": "Tooltip détaillé"
         }
     },
@@ -19,33 +19,21 @@
         "unknownEntity": "Entité \"{entity}\" inconnue"
     },
     "triggers": {
-        "and": " et ",
-        "for": " pendant {for}",
+        "for": "pendant {for}",
         "time": {
-            "after": "après {after}",
-            "before": "avant {before}",
-            "workdays": "jours de travail",
-            "weekend": "weekend"
-        },
-        "numeric_state": {
-            "above": "supérieur à {above}",
-            "below": "inférieur à {below}"
-        },
-        "calendar": {
-            "start": "début d'un événement",
-            "end": "fin d'un événement"
-        },
-        "zone": {
-            "enter": "{person} entre dans {zone}",
-            "leave": "{person} sort de {zone}",
-            "in": "{person} est dans {zone}"
+            "workdays": "Jours de travail",
+            "weekend": "Weekend"
         }
     },
     "conditions": {
+        "title": "Conditions",
         "group": {
-            "and": "Si {count, plural,\n one {la condition est satisfaite}\n other {les {count} conditions sont satisfaites}\n}",
-            "not": "Si {count, plural,\n one {la condition n'est pas satisfaite}\n other {aucune des {count} conditions n'est satisfaite}\n}",
-            "or":  "Si {count, plural,\n one {la condition}\n other {l'une des {count} conditions}\n} est satisfaite"
+            "and.one": "Si la condition est satisfaite",
+            "and.other": "Si les {count} conditions sont satisfaites",
+            "not.one": "Si la condition n'est pas satisfaite",
+            "not.other": "Si aucune des {count} conditions n'est satisfaite",
+            "or.one": "Si la condition est satisfaite",
+            "or.other": "Si l'une des {count} conditions"
         }
     }
 }

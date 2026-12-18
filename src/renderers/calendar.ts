@@ -1,11 +1,15 @@
-import { localize } from '../localize';
-import { RenderFn } from '../types';
-import { formatOffset, getEntityName } from '../utils';
+import { MapperFn } from '../types';
 
-export const renderCalendar: RenderFn = (hass, trigger) => {
-    let content = getEntityName(hass, trigger.entity_id);
-    content += ': ';
-    content += localize('triggers.calendar.' + trigger.event);
-    content += formatOffset(trigger.offset);
-    return content;
-}
+export const mapCalendar: MapperFn = (hass, data) => {
+    // remaps to new triggers
+    return {
+        trigger: `calendar.event_${data.event}ed`,
+        alias: data.alias,
+        target: {
+            entity_id: data.entity_id,
+        },
+        options: {
+            offset: data.offset,
+        },
+    };
+};

@@ -2,12 +2,12 @@
     "config": {
         "description": "Display details about automations.",
         "labels": {
-            "displayOptions": "Display options",
-            "showToggle": "Automation state toggle",
-            "showDescription": "Automation description",
             "showConditions": "Automation conditions",
             "showConditionStatus": "Conditions status",
+            "showDescription": "Automation description",
             "showId": "Trigger ID",
+            "showLabels": "Automation labels",
+            "showToggle": "Automation state toggle",
             "showTooltip": "Details tooltip"
         }
     },
@@ -19,33 +19,21 @@
         "unknownEntity": "Unknown entity \"{entity}\""
     },
     "triggers": {
-        "and": " and ",
-        "for": " for {for}",
+        "for": "for {for}",
         "time": {
-            "after": "after {after}",
-            "before": "before {before}",
-            "workdays": "workdays",
-            "weekend": "weekend"
-        },
-        "numeric_state": {
-            "above": "above {above}",
-            "below": "below {below}"
-        },
-        "calendar": {
-            "start": "event starts",
-            "end": "event ends"
-        },
-        "zone": {
-            "enter": "{person} enters {zone}",
-            "leave": "{person} leaves {zone}",
-            "in": "{person} is in {zone}"
+            "workdays": "Workdays",
+            "weekend": "Weekend"
         }
     },
     "conditions": {
+        "title": "Conditions",
         "group": {
-            "and": "If {count} {count, plural,\n one {condition matches}\n other {conditions match}\n}",
-            "not": "If {count, plural,\n one {1 condition does not match}\n other {none of {count} conditions match}\n}",
-            "or": "If any of {count} {count, plural,\n  one {condition}\n other {conditions}\n} matches"
+            "and.one": "If {count} condition matches",
+            "and.other": "If all {count} conditions match",
+            "not.one": "If {count} condition does not match",
+            "not.other": "If none of {count} conditions match",
+            "or.one": "If {count} condition matches",
+            "or.other": "If any of {count} conditions matches"
         }
     }
 }

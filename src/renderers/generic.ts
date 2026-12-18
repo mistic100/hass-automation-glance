@@ -1,64 +1,79 @@
-import { RenderFn } from '../types';
-import { castArray, formatFor, formatOffset, getEntityName, getEntityNameHex } from '../utils';
+import { html } from 'lit';
+import { RenderFn, ThresholdValue } from '../types';
+import { getEntityName } from '../utils/entity.utils';
+import { formatFor, formatOffset } from '../utils/format.utils';
+import { castArray } from '../utils/misc.utils';
 
-export const renderGeneric: RenderFn = (hass, trigger) => {
-    let content = '';
+export const renderGeneric: RenderFn = (hass, data) => {
+    const content: Array<ReturnType<typeof html> | string> = [];
 
-    const entities: string[] = [
-        ...castArray(trigger.target?.entity_id).map(entity_id => getEntityName(hass, entity_id!)),
-        ...castArray(trigger.target?.device_id).map(device_id => getEntityNameHex(hass, device_id!)),
-    ];
-    if (entities.length) {
-        content += entities.join(', ') + ': ' 
+    if (data.trigger) {
+        const [domain, event] = data.trigger.split('.');
+        content.push(hass.localize(`component.${domain}.triggers.${event}.name`));
     }
 
-    if (trigger.trigger) {
-        const [domain, event] = trigger.trigger.split('.');
-        content += hass.localize(`component.${domain}.triggers.${event}.name`);
+    if (data.condition) {
+        const [domain, event] = data.condition.split('.');
+        content.push(hass.localize(`component.${domain}.conditions.${event}.name`));
     }
 
-    if (trigger.condition) {
-        const [domain, event] = trigger.condition.split('.');
-        content += hass.localize(`component.${domain}.conditions.${event}.name`);
+    if (data.options?.offset) {
+        content.push(formatOffset(data.options.offset, data.options.offset_type === 'before'));
     }
 
-    if (trigger.options?.offset) {
-        content += formatOffset(trigger.options.offset, trigger.options.offset_type === 'before');
+    if (data.options?.threshold) {
+        content.push(` · `);
+
+        const formatValue = (val: ThresholdValue): string => {
+            switch (val?.active_choice) {
+                case 'number':
+                    return val.number + (val.unit_of_measurement ?? '');
+                case 'entity':
+                    return getEntityName(hass, val.entity!);
+                default:
+                    return val?.active_choice ?? '';
+            }
+        };
+
+        switch (data.options.threshold.type) {
+            case 'above':
+            case 'below':
+                content.push(hass.localize('ui.components.selectors.numeric_threshold.row_label.' + data.options.threshold.type, {
+                    value: formatValue(data.options.threshold.value!),
+                }));
+                break;
+            case 'between':
+            case 'outside':
+                content.push(hass.localize('ui.components.selectors.numeric_threshold.row_label.' + data.options.threshold.type, {
+                    from: formatValue(data.options.threshold.value_min!),
+                    to: formatValue(data.options.threshold.value_max!),
+                }));
+                break;
+            default:
+                content.push(data.options.threshold.type);
+                break;
+        }
     }
 
-    if (trigger.options?.threshold) {
-        content += ` ${trigger.options.threshold.type} `;
-
-        content += [
-            trigger.options.threshold.value,
-            trigger.options.threshold.value_min,
-            trigger.options.threshold.value_max,
-        ]
-            .filter(val => !!val)
-            .map(val => {
-                switch (val.active_choice) {
-                    case 'number':
-                        return val.number + (val.unit_of_measurement ?? '');
-                    case 'entity':
-                        return getEntityName(hass, val.entity!);
-                    default:
-                        return val.active_choice;
-                }
-            })
-            .join(', ');
+    if (data.options?.for) {
+        content.push(formatFor(data.options.for));
     }
 
-    if (trigger.options?.for) {
-        content += formatFor(hass, trigger.options.for);
+    if (data.options?.zone) {
+        content.push(` ·  ${castArray(data.options.zone).map(zone => getEntityName(hass, zone)).join(', ')}`);
     }
 
-    if (trigger.options?.zone) {
-        content += ` (${castArray(trigger.options.zone).map(zone => getEntityName(hass, zone)).join(', ')})`;
+    if (data.options?.option) {
+        content.push(` (${castArray(data.options.option).join(', ')})`);
     }
 
-    if (trigger.options?.option) {
-        content += ` (${castArray(trigger.options.option).join(', ')})`;
+    if (data.options?.hvac_mode) {
+        content.push(` (${castArray(data.options.hvac_mode).join(', ')})`);
+    }
+
+    if (data.options?.event_type) {
+        content.push(...castArray(data.options.event_type).map(e => html` <code>[${e}]</code>`));
     }
 
     return content;
-}
+};

@@ -73,8 +73,8 @@ export class AutomationGlanceConditionStatus extends LitElement {
     static styles = css`
         :host {
             position: absolute;
-            top: -8px;
-            inset-inline-end: -8px;
+            top: -6px;
+            inset-inline-end: -6px;
             display: inline-block;
         }
         #indicator {

@@ -1,45 +1,43 @@
-import { localize } from '../localize';
+import { html } from 'lit';
 import { RenderFn } from '../types';
-import { formatFor, getEntityName, isEntityId } from '../utils';
+import { getEntityName, isEntityId } from '../utils/entity.utils';
+import { formatFor } from '../utils/format.utils';
 
-export const renderNumericState: RenderFn = (hass, trigger) => {
-    let content = getEntityName(hass, trigger.entity_id);
+export const renderNumericState: RenderFn = (hass, data) => {
+    const content: Array<ReturnType<typeof html> | string> = [];
 
-    if (trigger.attribute) {
-        content += ` [${trigger.attribute}]`;
-    } else if (trigger.value_template) {
-        content += ' {...}';
+    if (data.attribute) {
+        content.push(html`<code>[${data.attribute}]</code> `);
+    }
+    if (data.value_template) {
+        content.push(html`<code>{...}</code> `);
     }
 
-    content+= ': ';
-
-    if (trigger.above) {
-        if (isEntityId(trigger.above)) {
-            content += localize('triggers.numeric_state.above', {
-                above: getEntityName(hass, trigger.above)
-            }); 
+    if ('above' in data) {
+        let value: string;
+        if (isEntityId(data.above)) {
+            value = getEntityName(hass, data.above);
         } else {
-            content += localize('triggers.numeric_state.above', {
-                above: trigger.above
-            });
+            value = data.above;
         }
+        content.push(hass.localize('ui.components.selectors.numeric_threshold.row_label.above', { value }));
     }
-    if (trigger.below) {
-        if (trigger.above) {
-            content += localize('triggers.and');
+    if ('below' in data) {
+        if ('above' in data) {
+            content.push(` ${hass.localize('ui.common.and')} `);
         }
-        if (isEntityId(trigger.below)) {
-            content += localize('triggers.numeric_state.below', {
-                below: getEntityName(hass, trigger.below)
-            }); 
+        let value: string;
+        if (isEntityId(data.below)) {
+            value = getEntityName(hass, data.below);
         } else {
-            content += localize('triggers.numeric_state.below', {
-                below: trigger.below
-            });
+            value = data.below;
         }
+        content.push(hass.localize('ui.components.selectors.numeric_threshold.row_label.below', { value }));
     }
 
-    content += formatFor(hass, trigger.for);
+    if (data.for) {
+        content.push(formatFor(data.for));
+    }
 
     return content;
-}
+};

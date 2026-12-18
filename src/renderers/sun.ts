@@ -1,32 +1,34 @@
-import { localize } from '../localize';
 import { RenderFn } from '../types';
-import { formatOffset } from '../utils';
+import { formatOffset } from '../utils/format.utils';
 
-export const renderSun: RenderFn = (hass, trigger) => {
+// FIXME sould map to newer triggers
+export const renderSun: RenderFn = (hass, data) => {
     let content = '';
 
     // for triggers
-    if (trigger.event) {
-        content += hass.localize(`component.sun.triggers.${trigger.event}.name`);
-        content += formatOffset(trigger.offset);
+    if (data.trigger) {
+        if (data.event) {
+            content += hass.localize(`component.sun.triggers.${data.event}.name`);
+            content += formatOffset(data.offset);
+        }
     }
 
     // for conditions
-    if (trigger.after) {
-        content += localize('triggers.time.after', {
-            after: hass.localize(`component.sun.triggers.${trigger.after}.name`),
-        });
-        content += formatOffset(trigger.after_offset);
-    }
-    if (trigger.before) {
-        if (trigger.after) {
-            content += localize('triggers.and');
+    if (data.condition) {
+        if (data.after) {
+            content += hass.localize('ui.components.selectors.duration.offset.after') + ' ';
+            content += hass.localize(`component.sun.triggers.${data.after}.name`);
+            content += formatOffset(data.after_offset);
         }
-        content += localize('triggers.time.before', {
-            before: hass.localize(`component.sun.triggers.${trigger.before}.name`),
-        });
-        content += formatOffset(trigger.before_offset);
+        if (data.before) {
+            if (data.after) {
+                content += ` ${hass.localize('ui.common.and')} `;
+            }
+            content += hass.localize('ui.components.selectors.duration.offset.before') + ' ';
+            content += hass.localize(`component.sun.triggers.${data.before}.name`);
+            content += formatOffset(data.before_offset);
+        }
     }
 
     return content;
-}
+};

@@ -11,30 +11,31 @@ Home Assistant card to display details about automations.
 - Automation description
 - List of triggers and conditions
 
-> [!NOTE]
-> Purpose specific triggers are supported through a generic renderer which loads icons and translations from the backend. Most trigger options are NOT supported yet.
-
-The following "legacy" trigger domains are supported:
+The following triggers are supported:
 
 - calendar
 - conversation
 - device
 - event
+- homeassistant
+- mqtt
 - numeric_state
 - state
 - sun
 - tag
 - template
-- time_pattern
 - time
+- time_pattern
 - trigger
 - webhook
 - zone
+- **AND** all purpose specific triggers (with a dot in the name)
 
-Limitations:
+> [!NOTE]
+> Purpose specific triggers are supported through a generic renderer which loads icons and translations from the backend. Not all options are supported yet.
 
-- device triggers are not translated
-- automation actions are not displayed, this is currently not the goal of this card
+> [!NOTE]
+> `device` triggers are not translated
 
 
 ## Installation
@@ -89,6 +90,8 @@ showTooltip: true
 | `type` **(required)** | string | | `custom:automation-glance` |
 | `entity` **(required)** | list | | List of `automation` entities |
 | `title` | string | | Title of the card |
+| `tap_action` | `more-info`, `edit` | `more-info` | Action on tap on the automation name.
+| `showLabels` | boolean | `true` | Displays the labels of the automation |
 | `showDescription` | boolean | `true` | Displays the description of the automation |
 | `showToggle` | boolean | `true` | Displays the automation activation toggle |
 | `showConditions` | boolean | `true` | Displays conditions bellow triggers |

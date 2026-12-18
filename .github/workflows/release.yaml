@@ -27,6 +27,9 @@ jobs:
       - name: Install
         run: yarn install
 
+      - name: Test
+        run: yarn test
+
       - name: Build
         run: |
           npm version ${{ github.ref_name }} --no-git-tag-version

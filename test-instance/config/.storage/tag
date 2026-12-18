@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "minor_version": 3,
+  "key": "tag",
+  "data": {
+    "items": [
+      {
+        "id": "a0d06246-52a9-4cc6-8f48-09fdd3357ec1"
+      },
+      {
+        "id": "e9c6d2b1-57c4-44ed-ae87-b46f93e52622"
+      }
+    ]
+  }
+}

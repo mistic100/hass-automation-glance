@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "minor_version": 5,
+  "key": "core.config_entries",
+  "data": {
+    "entries": [
+      {"created_at":"2026-12-13T16:30:07.671822+00:00","data":{},"disabled_by":null,"discovery_keys":{},"domain":"sun","entry_id":"01M9R3TZ9QNW194Y8DHH99NQ8B","minor_version":1,"modified_at":"2026-12-13T16:30:07.671824+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"import","subentries":[],"title":"Sun","unique_id":null,"version":1},
+      {"created_at":"2026-12-13T16:30:08.075547+00:00","data":{"warning_accepted":{}},"disabled_by":null,"discovery_keys":{},"domain":"marketplace","entry_id":"01M9R3TZPB777EWB12P9NV6SEF","minor_version":1,"modified_at":"2026-12-16T09:43:39.469748+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"system","subentries":[],"title":"","unique_id":null,"version":1},
+      {"created_at":"2026-12-13T16:30:08.075837+00:00","data":{},"disabled_by":null,"discovery_keys":{},"domain":"go2rtc","entry_id":"01M9R3TZPBPH4WWNFRMBP1MAYQ","minor_version":1,"modified_at":"2026-12-13T16:30:08.075838+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"system","subentries":[],"title":"go2rtc","unique_id":null,"version":1},
+      {"created_at":"2026-12-13T16:30:08.076536+00:00","data":{},"disabled_by":null,"discovery_keys":{},"domain":"analytics","entry_id":"01M9R3TZPC55R4TZ6TZ2SCF6YQ","minor_version":1,"modified_at":"2026-12-13T16:30:08.076549+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"system","subentries":[],"title":"Analytics","unique_id":null,"version":1},
+      {"created_at":"2026-12-13T16:30:08.088015+00:00","data":{},"disabled_by":null,"discovery_keys":{},"domain":"backup","entry_id":"01M9R3TZPQVJPMX28MFXQTQ3CA","minor_version":1,"modified_at":"2026-12-13T16:30:08.088016+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"system","subentries":[],"title":"Backup","unique_id":null,"version":1},
+      {"created_at":"2026-12-13T16:32:48.934234+00:00","data":{"track_home":true},"disabled_by":null,"discovery_keys":{},"domain":"met","entry_id":"01M9R3ZWS6QEDETB0C2R9GEPH6","minor_version":1,"modified_at":"2026-12-13T16:32:48.934237+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"onboarding","subentries":[],"title":"Home","unique_id":null,"version":2},
+      {"created_at":"2026-12-15T12:38:20.217057+00:00","data":{},"disabled_by":null,"discovery_keys":{},"domain":"demo","entry_id":"01M9WVBZSSY5XCJZR0PRNXAJMY","minor_version":1,"modified_at":"2026-12-15T12:38:20.217061+00:00","options":{},"pref_disable_new_entities":false,"pref_disable_polling":false,"source":"import","subentries":[],"title":"Demo","unique_id":null,"version":1}
+    ]
+  }
+}

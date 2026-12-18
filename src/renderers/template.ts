@@ -1,6 +1,7 @@
+import { html } from 'lit';
 import { RenderFn } from '../types';
-import { formatFor } from '../utils';
+import { formatFor } from '../utils/format.utils';
 
-export const renderTemplate: RenderFn = (hass, trigger) => {
-    return `{...}${formatFor(hass, trigger.for)}`;
-}
+export const renderTemplate: RenderFn = (hass, data) => {
+    return html`<code>{...}</code>${formatFor(data.for)}`;
+};

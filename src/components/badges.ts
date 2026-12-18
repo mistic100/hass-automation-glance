@@ -1,11 +1,14 @@
-import { HomeAssistant } from 'custom-card-helpers';
+import { AreaRegistryEntry, DeviceRegistryEntry, HomeAssistant } from 'custom-card-helpers';
 import { css, html, LitElement, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
-import { getIcon, ICONS } from '../icons';
-import { localize } from '../localize';
-import { RENDERERS } from '../renderers';
+import { customElement, property, queryAll } from 'lit/decorators.js';
+import { ICONS } from '../constants';
+import { MAPPERS, RENDERERS } from '../renderers';
 import { renderGeneric } from '../renderers/generic';
-import { AutomationCondition, AutomationConfig, AutomationGlanceConfig, AutomationTrigger, RenderFn } from '../types';
+import { AutomationCondition, AutomationConfig, AutomationGlanceConfig, AutomationTrigger, RenderFn, TYPE } from '../types';
+import { entityLabel, genericLabel, getLabel, unknownEntity } from '../utils/entity.utils';
+import { getIcon } from '../utils/icons.utils';
+import { localize } from '../utils/localize.utils';
+import { castArray } from '../utils/misc.utils';
 
 class AbstractAutomationBadges extends LitElement {
 
@@ -41,30 +44,52 @@ class AbstractAutomationBadges extends LitElement {
         ha-badge {
             --ha-font-weight-medium: normal;
             --ha-badge-icon-size: 24px;
-
-            ha-icon {
-                margin-left: -4px;
-
-                &:last-child {
-                    margin-right: -4px;
-                }
-            }
         }
 
         ha-tooltip {
             --max-width: none;
         }
+
+        ha-label {
+            vertical-align: middle;
+        }
     `;
 
-    renderBadge(data: AutomationTrigger | AutomationCondition, id: string): ReturnType<typeof html> {
+    @queryAll('ha-badge')
+    private _badges!: NodeListOf<HTMLElement>;
+
+    updated() {
+        // hack into shadow dom to tweak HaBadge style
+        this._badges.forEach(haBadge => {
+            const badge = haBadge.shadowRoot?.querySelector<HTMLElement>('.badge');
+            const info = haBadge.shadowRoot?.querySelector<HTMLElement>('.info');
+            if (badge) {
+                badge.style.height = 'auto';
+                badge.style.minHeight = 'var(--ha-badge-size,36px)';
+                badge.style.paddingTop = '4px';
+                badge.style.paddingBottom = '4px';
+            }
+            if (info) {
+                info.style.textAlign = 'left';
+            }
+        });
+    }
+
+    renderBadge(config: AutomationTrigger | AutomationCondition, id: string): ReturnType<typeof html> {
+        const type: TYPE = config.trigger ? 'trigger' : 'condition';
+
+        const data = MAPPERS[config[type]]
+            ? MAPPERS[config[type]](this.hass, config)
+            : config;
+
         const badgeId = `${this.automation.id}-${id}`;
-        const [domain, event] = (data.trigger ?? data.condition).split('.');
+        const [domain, event] = data[type].split('.');
 
         let icon: string;
         if (event) {
-            icon = getIcon(data.trigger ? 'trigger' : 'condition', domain, event);
+            icon = getIcon(type, domain, event);
         } else {
-            icon = ICONS[data.trigger ?? data.condition] ?? ICONS._;
+            icon = ICONS[data[type]] ?? ICONS._;
         }
 
         let content: ReturnType<RenderFn>;
@@ -81,27 +106,50 @@ class AbstractAutomationBadges extends LitElement {
                 id=${badgeId}
                 .type="badge"
             >
-                ${data.trigger && data.id && this.config.showId ? html`<code class="trigger-id">${data.id}</code>` : ''}
+                ${data.trigger && data.id && this.config.showId
+                ? html`<code class="trigger-id">${data.id.replace('generated-', '')}</code>`
+                : nothing}
 
-                ${data.condition && data.condition !== 'trigger' && this.config.showConditionStatus ? html`
+                ${data.condition && data.condition !== 'trigger' && this.config.showConditionStatus
+                ? html`
                     <automation-glance-condition-status
                         .hass=${this.hass}
                         .config=${this.config}
-                        .condition=${data}
+                        .condition=${config}
                     ></automation-glance-condition-status>    
-                ` : ''}
+                ` : nothing}
 
                 <ha-icon slot="icon" .icon=${icon}></ha-icon>
 
-                ${content ? html`<span>${content}</span>` : ''}
+                ${this.renderTarget(data)}
+
+                ${content}
             </ha-badge>
             ${this.config.showTooltip
                 ? html`
                 <ha-tooltip .for=${badgeId}>
-                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                    <pre>${JSON.stringify(config, null, 2)}</pre>
                 </ha-tooltip>
-            ` : ''}
+            ` : nothing}
         `;
+    }
+
+    private renderTarget(data: AutomationTrigger | AutomationCondition) {
+        return [
+            ...castArray(data.target?.area_id)
+                .map(areaId => this.hass.areas?.[areaId!] ?? { name: unknownEntity(areaId!) } as AreaRegistryEntry)
+                .map(area => genericLabel(area.name, area.icon)),
+            ...castArray(data.target?.label_id)
+                .map(labelId => getLabel(labelId!) ?? { name: unknownEntity(labelId!) } as HaLabel)
+                .map(label => genericLabel(label.name, label.icon, label.color)),
+            ...castArray(data.target?.device_id)
+                .map(deviceId => this.hass.devices?.[deviceId!] ?? { name: unknownEntity(deviceId!) } as DeviceRegistryEntry)
+                .map(device => genericLabel(device.name!, ICONS.device)),
+            ...castArray(data.target?.entity_id)
+                .map(entityId => entityLabel(this.hass, entityId!)),
+            ...castArray(data.entity_id)
+                .map(entityId => entityLabel(this.hass, entityId!)),
+        ];
     }
 }
 
@@ -118,9 +166,6 @@ export class AutomationGlanceTriggers extends AbstractAutomationBadges {
             .flatMap(trigger => {
                 if (trigger.alias) {
                     return trigger;
-                }
-                if (trigger.entity_id && Array.isArray(trigger.entity_id)) {
-                    return trigger.entity_id.map(entity_id => ({ ...trigger, entity_id }));
                 }
                 if (trigger.trigger === 'time' && Array.isArray(trigger.at)) {
                     return trigger.at.map(at => ({ ...trigger, at }));
@@ -147,14 +192,9 @@ export class AutomationGlanceConditions extends AbstractAutomationBadges {
         ${super.styles}
 
         :host {
-            margin-top: var(--ha-space-2);
-            background: repeating-linear-gradient(
-                45deg,
-                var(--primary-background-color),
-                var(--primary-background-color) 10px,
-                var(--card-background-color) 10px,
-                var(--card-background-color) 20px
-            );
+            padding: 0 0 var(--ha-space-2) 0;
+            background: none;
+            border: none;
         }
 
         .bloc {
@@ -228,9 +268,6 @@ export class AutomationGlanceConditions extends AbstractAutomationBadges {
             .flatMap(condition => {
                 if (condition.alias) {
                     return condition;
-                }
-                if (condition.entity_id && Array.isArray(condition.entity_id)) {
-                    return condition.entity_id.map(entity_id => ({ ...condition, entity_id }));
                 }
                 if (condition.condition === 'trigger' && Array.isArray(condition.id)) {
                     return condition.id.map(id => ({ ...condition, id }));

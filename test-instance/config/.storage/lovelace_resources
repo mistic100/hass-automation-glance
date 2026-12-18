@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace_resources",
+  "data": {
+    "items": [
+      {
+        "id": "a5941ac196b54f409f6832903b547096",
+        "url": "/local/automation-glance.js",
+        "type": "module"
+      }
+    ]
+  }
+}

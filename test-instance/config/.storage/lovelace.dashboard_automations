@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_automations",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "type": "masonry",
+          "title": "General",
+          "cards": [
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.targets"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.offset"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.for"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.threshold"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.conditions"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.nested_conditions"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "masonry",
+          "path": "options",
+          "title": "Options",
+          "cards": [
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "Default"
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No toggle",
+              "showToggle": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No labels",
+              "showLabels": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No description",
+              "showDescription": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No conditions",
+              "showConditions": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No conditions status",
+              "showConditionStatus": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No id",
+              "showId": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "No tooltip",
+              "showTooltip": false
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.demo"
+              ],
+              "title": "Tap to edit",
+              "tap_action": "edit"
+            }
+          ]
+        },
+        {
+          "type": "masonry",
+          "title": "Misc",
+          "path": "misc",
+          "cards": [
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.home_assistant"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.conversation"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.device"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.event"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.tag"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.template"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.trigger"
+              ]
+            },
+            {
+              "type": "custom:automation-glance",
+              "entity": [
+                "automation.webhook"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sections",
+          "title": "Calendar",
+          "path": "calendar",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.calendar"
+                  ]
+                },
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.calendar_old"
+                  ]
+                }
+              ]
+            }
+          ],
+          "max_columns": 4,
+          "cards": []
+        },
+        {
+          "type": "sections",
+          "title": "Numeric state",
+          "path": "numeric-state",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.numeric_state_old"
+                  ]
+                }
+              ]
+            }
+          ],
+          "max_columns": 4,
+          "cards": []
+        },
+        {
+          "type": "sections",
+          "title": "State",
+          "path": "state",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.state"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sections",
+          "title": "Sun",
+          "path": "sun",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.sun"
+                  ]
+                },
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.sun_old"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sections",
+          "title": "Time",
+          "path": "time",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.time"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sections",
+          "title": "Zone",
+          "path": "zone",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.zone"
+                  ]
+                },
+                {
+                  "type": "custom:automation-glance",
+                  "entity": [
+                    "automation.zone_old"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

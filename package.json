@@ -9,13 +9,17 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "watch": "node build.mjs --watch"
+    "watch": "node build.mjs --watch",
+    "test": "mocha \"test/**/*.test.ts\""
   },
   "dependencies": {
     "custom-card-helpers": "^2.2.1",
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@types/mocha": "^10.0.10",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "tsx": "^4.23.16"
   }
 }

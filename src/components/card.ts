@@ -1,9 +1,9 @@
-import { HomeAssistant } from 'custom-card-helpers';
-import { LitElement, PropertyValues, css, html, nothing } from 'lit';
+import { HomeAssistant, LocalizeFunc } from 'custom-card-helpers';
+import { css, html, LitElement, nothing, PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { localize, setLang } from '../localize';
 import { AutomationGlanceConfig } from '../types';
-import { versionCompare } from '../utils';
+import { localize, setLang } from '../utils/localize.utils';
+import { castArray, versionCompare } from '../utils/misc.utils';
 
 @customElement('automation-glance')
 export class AutomationGlanceCard extends LitElement {
@@ -50,7 +50,7 @@ export class AutomationGlanceCard extends LitElement {
                     <h1 class="card-header">
                         <div class="name">${this.config.title}</div>
                     </h1>
-                ` : ''}
+                ` : nothing}
                 <div class="card-content">
                 ${this.config.entity.map(entityId => html`
                     <automation-glance-item
@@ -66,28 +66,47 @@ export class AutomationGlanceCard extends LitElement {
     }
 
     setConfig(config: AutomationGlanceConfig) {
-        if (!config.entity?.length) {
+        const entity: string[] = castArray(config.entity);
+        if (!entity.length) {
             throw new Error(localize('errors.missingEntity'));
         }
-        if (config.entity.some(id => !id.startsWith('automation.'))) {
+        if (entity.some(id => !id.startsWith('automation.'))) {
             throw new Error(localize('errors.invalidEntity'));
         }
 
         this.config = {
-            showToggle: true,
-            showDescription: true,
             showConditions: true,
             showConditionStatus: true,
+            showDescription: true,
             showId: true,
+            showLabels: true,
+            showToggle: true,
             showTooltip: true,
+            tap_action: 'more-info',
             ...config,
+            entity,
         };
     }
 
+    getCardSize() {
+        return 4; // 200px, this is wrong but much simpler than trying to compute the height
+    }
+
+    static getStubConfig(hass: HomeAssistant, entities: string[]) {
+        const automation = entities.find((id) => id.startsWith('automation.'));
+        return automation ? { entity: [automation] } : null;
+    }
+
     static getConfigForm() {
+        // @ts-ignore
+        const haLocalize: LocalizeFunc = document.querySelector('home-assistant')?.hass?.localize ?? ((key: string) => key);
+
         return {
             schema: [
-                { name: 'title', selector: { text: {} } },
+                {
+                    name: 'title',
+                    selector: { text: {} },
+                },
                 {
                     name: 'entity',
                     required: true,
@@ -96,13 +115,43 @@ export class AutomationGlanceCard extends LitElement {
                             multiple: true,
                             reorder: true,
                             filter: { domain: 'automation' },
-                        }
-                    }
+                        },
+                    },
                 },
                 {
                     type: 'expandable',
-                    name: '',
-                    title: localize('config.labels.displayOptions'),
+                    name: 'interactions',
+                    icon: 'mdi:gesture-tap',
+                    flatten: true,
+                    schema: [
+                        {
+                            name: 'tap_action',
+                            default: 'more-info',
+                            selector: {
+                                select: {
+                                    mode: 'dropdown',
+                                    options: [
+                                        { value: 'more-info', label: haLocalize('ui.panel.lovelace.editor.action-editor.actions.more-info') },
+                                        { value: 'edit', label: haLocalize('ui.common.edit') },
+                                    ],
+                                },
+                            },
+                        },
+                        {
+                            type: 'grid',
+                            name: '',
+                            flatten: true,
+                            schema: [
+                                { name: 'showToggle', selector: { boolean: {} }, default: true },
+                                { name: 'showTooltip', selector: { boolean: {} }, default: true },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    type: 'expandable',
+                    name: 'content',
+                    icon: 'mdi:list-box',
                     flatten: true,
                     schema: [
                         {
@@ -110,24 +159,24 @@ export class AutomationGlanceCard extends LitElement {
                             name: '',
                             flatten: true,
                             schema: [
-                                { name: 'showToggle', selector: { boolean: {} }, default: true },
+                                { name: 'showLabels', selector: { boolean: {} }, default: true },
                                 { name: 'showDescription', selector: { boolean: {} }, default: true },
                                 { name: 'showConditions', selector: { boolean: {} }, default: true },
                                 { name: 'showConditionStatus', selector: { boolean: {} }, default: true },
                                 { name: 'showId', selector: { boolean: {} }, default: true },
-                                { name: 'showTooltip', selector: { boolean: {} }, default: true },
-                            ]
-                        }
-                    ]
+                            ],
+                        },
+                    ],
                 },
             ],
             computeLabel: (schema: { name: string }) => {
                 if ([
-                    'showToggle',
-                    'showDescription',
                     'showConditions',
                     'showConditionStatus',
+                    'showDescription',
                     'showId',
+                    'showLabels',
+                    'showToggle',
                     'showTooltip',
                 ].includes(schema.name)) {
                     return localize('config.labels.' + schema.name);

@@ -1,0 +1,4 @@
+{
+  "require": ["test/hooks.ts"],
+  "node-option": ["import=tsx"]
+}

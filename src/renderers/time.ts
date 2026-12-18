@@ -1,6 +1,9 @@
-import { localize, localizeWeekday } from '../localize';
+import { html } from 'lit';
 import { RenderFn } from '../types';
-import { castArray, formatOffset, getEntityName, isEntityId } from '../utils';
+import { entityLabel, isEntityId } from '../utils/entity.utils';
+import { formatOffset } from '../utils/format.utils';
+import { localize, localizeWeekday } from '../utils/localize.utils';
+import { castArray } from '../utils/misc.utils';
 
 const WORKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
 const WEEKEND = ['sat', 'sun'];
@@ -11,59 +14,53 @@ function weekdaysEqual(array1: string[], array2: string[]): boolean {
 }
 
 export const renderTime: RenderFn = (hass, trigger) => {
-    let content = '';
+    const content: Array<ReturnType<typeof html> | string> = [];
 
     // for triggers
     if (trigger.at) {
         if (typeof trigger.at === 'object') {
-            content = getEntityName(hass, trigger.at.entity_id) + formatOffset(trigger.at.offset);
+            content.push(entityLabel(hass, trigger.at.entity_id));
+            content.push(formatOffset(trigger.at.offset));
         } else if (isEntityId(trigger.at)) {
-            content = getEntityName(hass, trigger.at);
+            content.push(entityLabel(hass, trigger.at));
         } else {
-            content = trigger.at;
+            content.push(trigger.at);
         }
     }
 
     // for conditions
     if (trigger.after) {
+        content.push(hass.localize('ui.components.selectors.duration.offset.after') + ' ');
         if (isEntityId(trigger.after)) {
-            content += localize('triggers.time.after', {
-                after: getEntityName(hass, trigger.after),
-            });
+            content.push(entityLabel(hass, trigger.after));
         } else {
-            content += localize('triggers.time.after', {
-                after: trigger.after,
-            });
+            content.push(trigger.after);
         }
     }
     if (trigger.before) {
         if (trigger.after) {
-            content += localize('triggers.and');
+            content.push(` ${hass.localize('ui.common.and')} `);
         }
+        content.push(hass.localize('ui.components.selectors.duration.offset.before') + ' ');
         if (isEntityId(trigger.before)) {
-            content += localize('triggers.time.before', {
-                before: getEntityName(hass, trigger.before),
-            });
+            content.push(entityLabel(hass, trigger.before));
         } else {
-            content += localize('triggers.time.before', {
-                before: trigger.before,
-            });
+            content.push(trigger.before);
         }
     }
 
     if (trigger.weekday) {
         const weekdays = castArray(trigger.weekday);
         if (weekdaysEqual(weekdays, WORKDAYS)) {
-            content += ` (${localize('triggers.time.workdays')})`;
+            content.push(` · ${localize('triggers.time.workdays')}`);
         } else if (weekdaysEqual(weekdays, WEEKEND)) {
-            content += ` (${localize('triggers.time.weekend')})`;
+            content.push(` · ${localize('triggers.time.weekend')}`);
         } else if (!weekdaysEqual(weekdays, WEEK)) {
-            content += ` (${castArray(trigger.weekday)
+            content.push(` · ${castArray(trigger.weekday)
                 .map(weekday => localizeWeekday(hass, weekday))
-                .join(', ')
-                })`;
+                .join(', ')}`);
         }
     }
 
     return content;
-}
+};

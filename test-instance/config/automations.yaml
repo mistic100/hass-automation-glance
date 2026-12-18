@@ -1,0 +1,952 @@
+- id: '1797180118029'
+  alias: Calendar
+  description: ''
+  triggers:
+  - trigger: calendar.event_started
+    target:
+      entity_id: calendar.calendar_1
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
+  - trigger: calendar.event_ended
+    target:
+      entity_id: calendar.calendar_1
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
+  - trigger: calendar.event_started
+    target:
+      entity_id: calendar.calendar_1
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 15
+        seconds: 0
+  - trigger: calendar.event_ended
+    target:
+      entity_id: calendar.calendar_1
+    options:
+      offset:
+        days: 0
+        hours: -1
+        minutes: 0
+        seconds: 0
+  conditions:
+  - condition: calendar.is_event_active
+    target:
+      entity_id: calendar.calendar_2
+    options:
+      behavior: any
+      for: 00:00:00
+  - condition: calendar.is_event_active
+    target:
+      entity_id: calendar.calendar_2
+    options:
+      behavior: any
+      for:
+        hours: 0
+        minutes: 30
+        seconds: 0
+  actions: []
+  mode: single
+- id: '1797180919265'
+  alias: Targets
+  description: ''
+  triggers:
+  - trigger: light.turned_on
+    target:
+      area_id: salon
+    options:
+      behavior: each
+      for: 00:00:00
+    alias: target area
+  - trigger: light.turned_on
+    target:
+      label_id: tag_1
+    options:
+      behavior: each
+      for: 00:00:00
+    alias: target label
+  - trigger: light.turned_on
+    target:
+      device_id:
+      - eacb04df8608f7846bcf9e620c0bfe08
+    options:
+      behavior: each
+      for: 00:00:00
+    alias: target device
+  - trigger: light.turned_on
+    target:
+      entity_id:
+      - light.bed_light
+    options:
+      for: 00:00:00
+      behavior: each
+    alias: target main entity
+  - trigger: light.turned_on
+    target:
+      entity_id: light.ceiling_lights
+    options:
+      for: 00:00:00
+      behavior: each
+    alias: target entity
+  - trigger: light.turned_on
+    target:
+      device_id:
+      - eacb04df8608f7846bcf9e620c0bfe08
+      entity_id:
+      - light.ceiling_lights
+      area_id: salon
+      label_id: tag_1
+    options:
+      behavior: each
+      for: 00:00:00
+    alias: multiple targets
+  - trigger: state
+    entity_id:
+    - switch.ac
+    - device_tracker.demo_anne_therese
+    alias: multiple entities
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797184965704'
+  alias: Calendar (old)
+  description: ''
+  triggers:
+  - trigger: calendar
+    entity_id: calendar.calendar_1
+    event: start
+  - trigger: calendar
+    entity_id: calendar.calendar_1
+    event: end
+  - trigger: calendar
+    entity_id: calendar.calendar_1
+    event: start
+    offset:
+      days: 0
+      hours: 0
+      minutes: -15
+      seconds: 0
+  - trigger: calendar
+    entity_id: calendar.calendar_1
+    event: end
+    offset:
+      days: 0
+      hours: 10
+      minutes: 0
+      seconds: 0
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797186110810'
+  alias: Conversation
+  description: ''
+  triggers:
+  - trigger: conversation
+    command: test
+  - trigger: conversation
+    command:
+    - test a
+    - test b
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797187442378'
+  alias: Device
+  description: ''
+  triggers:
+  - type: changed_states
+    device_id: eacb04df8608f7846bcf9e620c0bfe08
+    entity_id: b39f3d0da073258e083f95d7becd7ac8
+    domain: light
+    trigger: device
+  - device_id: c69d0f4bcc1526a108934f0b3bcfcc2e
+    domain: cover
+    entity_id: 291817411de579565dd322aa7c4b813e
+    type: opening
+    trigger: device
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797188237060'
+  alias: Event
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: test
+    context:
+      user_id:
+      - 5f1bba2c073345469424ce62fe5f3d34
+  - trigger: event.received
+    target:
+      device_id: 701487c03642efd5c31b1a4a319d01a1
+    options:
+      event_type:
+      - pressed
+  - trigger: mqtt
+    options:
+      topic: test_device/action
+      payload: 'on'
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797189075832'
+  alias: Numeric state
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    above: 15
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature_battery
+    - sensor.carbon_dioxide_battery
+    above: 15
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    below: 25
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    below: 25
+    above: 10
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    below: 0
+    for:
+      hours: 0
+      minutes: 10
+      seconds: 0
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    above: number.temperature_setting
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    above: 20
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    above: 10
+    value_template: '{{ states(state) | int * 2 }}'
+  - trigger: numeric_state
+    entity_id:
+    - sensor.outside_temperature
+    above: 10
+    for:
+      hours: 0
+      minutes: 10
+      seconds: 0
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    above: 10
+  - condition: numeric_state
+    entity_id:
+    - sensor.outside_temperature_battery
+    - sensor.carbon_dioxide_battery
+    above: 10
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    below: 10
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    above: 0
+    below: 10
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    above: number.temperature_setting
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    above: 10
+  - condition: numeric_state
+    entity_id: sensor.outside_humidity
+    above: 10
+    value_template: '{{ states(state) | int * 2 }}'
+  actions: []
+  mode: single
+- id: '1797270209116'
+  alias: State
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - light.bed_light
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    - light.ceiling_lights
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    from:
+    - 'on'
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    to:
+    - 'on'
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    to:
+    - 'on'
+    from:
+    - 'off'
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    from:
+    to:
+    - 'on'
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    from:
+    - 'on'
+    to:
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    from:
+    - unknown
+    to:
+    - unavailable
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    attribute: color_mode
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    attribute: color_mode
+    from:
+    - modea
+    to:
+    - modeb
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    not_from:
+    - unavailable
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    not_to:
+    - unavailable
+    - unknown
+  - trigger: state
+    entity_id:
+    - light.bed_light
+    from:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  conditions:
+  - condition: state
+    entity_id: light.ceiling_lights
+    state:
+    - 'on'
+  - condition: state
+    entity_id:
+    - light.ceiling_lights
+    - light.bed_light
+    state:
+    - 'on'
+  - condition: state
+    entity_id: light.ceiling_lights
+    state:
+    - 'on'
+    - 'off'
+  - condition: state
+    entity_id: light.ceiling_lights
+    state:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  - condition: state
+    entity_id: light.ceiling_lights
+    state:
+    - input_boolean.test_toggle
+  actions: []
+  mode: single
+- id: '1797272630162'
+  alias: Sun (old)
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+  - trigger: sun
+    event: sunset
+  - trigger: sun
+    event: sunset
+    offset:
+      hours: -1
+      minutes: 0
+      seconds: 0
+  - trigger: sun
+    event: sunset
+    offset:
+      hours: 1
+      minutes: 0
+      seconds: 0
+  conditions:
+  - condition: sun
+    before: sunrise
+  - condition: sun
+    after: sunset
+  - condition: sun
+    before: sunset
+    before_offset:
+      hours: -1
+      minutes: 0
+      seconds: 0
+  - condition: sun
+    after: sunset
+  - condition: sun
+    after: sunset
+    before: sunrise
+  actions: []
+  mode: single
+- id: '1797272962256'
+  alias: Sun
+  description: ''
+  triggers:
+  - trigger: sun.sunrise
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
+  - trigger: sun.sunset
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
+  - trigger: sun.sunset
+    options:
+      offset:
+        days: 0
+        hours: -1
+        minutes: 0
+        seconds: 0
+  - trigger: sun.sunset
+    options:
+      offset:
+        days: 0
+        hours: 1
+        minutes: 0
+        seconds: 0
+  - trigger: sun.elevation_changed
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 10
+  - trigger: sun.elevation_crossed_threshold
+    options:
+      for: 00:00:00
+      threshold:
+        type: below
+        value:
+          active_choice: entity
+          entity: input_number.test_number
+  conditions:
+  - condition: sun.is_up
+    options: {}
+  - condition: sun.is_morning_twilight
+    options:
+      type: any
+  - condition: sun.is_descending
+    options: {}
+  - condition: sun.elevation
+    options:
+      threshold:
+        type: between
+        value_min:
+          active_choice: number
+          number: 5
+        value_max:
+          active_choice: number
+          number: 10
+  actions: []
+  mode: single
+- id: '1797274257753'
+  alias: Tag
+  description: ''
+  triggers:
+  - trigger: tag
+    tag_id: a0d06246-52a9-4cc6-8f48-09fdd3357ec1
+  - trigger: tag
+    tag_id:
+    - e9c6d2b1-57c4-44ed-ae87-b46f93e52622
+    - a0d06246-52a9-4cc6-8f48-09fdd3357ec1
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797335989724'
+  alias: Template
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{ false }}'
+  - trigger: template
+    value_template: '{{ false }}'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  conditions:
+  - condition: template
+    value_template: '{{ true }}'
+  actions: []
+  mode: single
+- id: '1797336106140'
+  alias: Time
+  description: ''
+  triggers:
+  - trigger: time
+    at: '10:00:00'
+  - trigger: time
+    at:
+    - '10:00:00'
+    - '10:30:00'
+  - trigger: time
+    at: '10:00:00'
+    weekday:
+    - mon
+    - tue
+  - trigger: time
+    at: '10:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  - trigger: time
+    at: '10:00:00'
+    weekday:
+    - sat
+    - sun
+  - trigger: time
+    at: '10:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  - trigger: time
+    at: sensor.sun_next_setting
+  - trigger: time
+    at:
+      entity_id: sensor.sun_next_setting
+      offset: -01:00:00
+  - trigger: time_pattern
+    minutes: /5
+    hours: '1'
+  conditions:
+  - condition: time
+    after: '12:00:00'
+  - condition: time
+    before: '13:30:00'
+  - condition: time
+    weekday:
+    - mon
+    - wed
+    - fri
+    after: '12:00:00'
+  - condition: time
+    after: sensor.sun_next_rising
+  - condition: time
+    before: sensor.sun_next_rising
+  - condition: time
+    before: sensor.sun_next_noon
+    weekday:
+    - sat
+    - sun
+  - condition: time
+    before: sensor.sun_next_rising
+    after: '12:00:00'
+  - condition: time
+    after: sensor.sun_next_rising
+  actions: []
+  mode: single
+- id: '1797337498613'
+  alias: Trigger
+  description: ''
+  triggers:
+  - trigger: time
+    at: 00:00:00
+    id: generated-ojSs
+  - trigger: time
+    at: 00:00:00
+    id: two
+  conditions:
+  - condition: trigger
+    id:
+    - generated-ojSs
+  - condition: trigger
+    id:
+    - two
+  - condition: trigger
+    id:
+    - two
+    - generated-ojSs
+  actions: []
+  mode: single
+- id: '1797337644782'
+  alias: Webhook
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - POST
+    - PUT
+    local_only: true
+    webhook_id: -TTOyZKnfekluhwOk2FPkWcYb
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: false
+    webhook_id: -TTOyZKnfekluhwOk2FPkWcYb
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797338457139'
+  alias: Zone (old)
+  description: ''
+  triggers:
+  - trigger: zone
+    entity_id:
+    - device_tracker.demo_home_boy
+    zone: zone.home
+    event: enter
+  - trigger: zone
+    entity_id:
+    - device_tracker.demo_home_boy
+    zone: zone.home
+    event: leave
+  conditions:
+  - condition: zone
+    entity_id: device_tracker.demo_home_boy
+    zone: zone.home
+  actions: []
+  mode: single
+- id: '1797338572109'
+  alias: Zone
+  description: ''
+  triggers:
+  - trigger: zone.entered
+    target:
+      entity_id: device_tracker.demo_home_boy
+    options:
+      for: 00:00:00
+      zone: zone.home
+      behavior: each
+  - trigger: zone.left
+    target:
+      entity_id: device_tracker.demo_home_boy
+    options:
+      for: 00:00:00
+      zone: zone.home
+  conditions:
+  - condition: zone.in_zone
+    target:
+      entity_id: device_tracker.demo_home_boy
+    options:
+      for:
+        hours: 0
+        minutes: 0
+        seconds: 0
+      zone: zone.home
+  actions: []
+  mode: single
+- id: '1797441636281'
+  alias: Home Assistant
+  description: ''
+  triggers:
+  - trigger: homeassistant
+    event: start
+  - trigger: homeassistant
+    event: shutdown
+  conditions:
+  - condition: homeassistant.restart_required
+    options: {}
+  actions: []
+  mode: single
+- id: '1797444131112'
+  alias: Threshold
+  description: ''
+  triggers:
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 10
+          unit_of_measurement: °C
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: below
+        value:
+          active_choice: number
+          number: 10
+          unit_of_measurement: °C
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: between
+        value_min:
+          active_choice: number
+          number: 10
+          unit_of_measurement: °C
+        value_max:
+          active_choice: number
+          number: 20
+          unit_of_measurement: °C
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: outside
+        value_min:
+          active_choice: number
+          number: 10
+          unit_of_measurement: °C
+        value_max:
+          active_choice: number
+          number: 20
+          unit_of_measurement: °C
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: above
+        value:
+          active_choice: entity
+          number: 10
+          unit_of_measurement: °C
+          entity: sensor.outside_temperature
+  - trigger: temperature.crossed_threshold
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      for: 00:00:00
+      threshold:
+        type: between
+        value_min:
+          active_choice: entity
+          number: 10
+          unit_of_measurement: °C
+          entity: sensor.outside_temperature
+        value_max:
+          active_choice: entity
+          entity: number.temperature_setting
+  conditions:
+  - condition: temperature.is_value
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      threshold:
+        type: above
+        value:
+          active_choice: number
+          number: 10
+          unit_of_measurement: °C
+  - condition: temperature.is_value
+    target:
+      entity_id: water_heater.demo_water_heater
+    options:
+      threshold:
+        type: below
+        value:
+          active_choice: entity
+          number: 10
+          unit_of_measurement: °C
+          entity: sensor.outside_temperature
+  actions: []
+  mode: single
+- id: '1797445408944'
+  alias: Offset
+  description: ''
+  triggers:
+  - trigger: sun.dusk
+    options:
+      type: civil
+      offset:
+        days: 0
+        hours: -1
+        minutes: 0
+        seconds: 0
+  - trigger: sun.dusk
+    options:
+      type: civil
+      offset:
+        days: 0
+        hours: 1
+        minutes: 0
+        seconds: 0
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797445563712'
+  alias: For
+  description: ''
+  triggers:
+  - trigger: switch.turned_on
+    target:
+      entity_id: switch.ac
+    options:
+      behavior: each
+      for:
+        hours: 1
+        minutes: 0
+        seconds: 0
+  conditions: []
+  actions: []
+  mode: single
+- id: '1797455082498'
+  alias: Conditions
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.bed_light
+  conditions:
+  - condition: and
+    conditions:
+    - condition: light.is_on
+      target:
+        entity_id: light.bed_light
+      options:
+        behavior: any
+        for: 00:00:00
+    - condition: light.is_on
+      target:
+        entity_id: light.ceiling_lights
+      options:
+        behavior: any
+        for: 00:00:00
+  - condition: or
+    conditions:
+    - condition: light.is_on
+      target:
+        entity_id: light.bed_light
+      options:
+        behavior: any
+        for: 00:00:00
+    - condition: light.is_on
+      target:
+        entity_id: light.ceiling_lights
+      options:
+        behavior: any
+        for: 00:00:00
+  - condition: not
+    conditions:
+    - condition: light.is_on
+      target:
+        entity_id: light.ceiling_lights
+      options:
+        behavior: any
+        for: 00:00:00
+  actions: []
+  mode: single
+- id: '1797457398195'
+  alias: Nested conditions
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: light.bed_light
+  conditions:
+  - condition: and
+    conditions:
+    - condition: or
+      conditions:
+      - condition: light.is_on
+        target:
+          entity_id: light.bed_light
+        options:
+          behavior: any
+          for: 00:00:00
+      - condition: light.is_on
+        target:
+          entity_id: light.ceiling_lights
+        options:
+          behavior: any
+          for: 00:00:00
+    - condition: or
+      conditions:
+      - condition: light.is_on
+        target:
+          entity_id: light.bed_light
+        options:
+          behavior: any
+          for: 00:00:00
+      - condition: not
+        conditions:
+        - condition: light.is_on
+          target:
+            entity_id: light.ceiling_lights
+          options:
+            behavior: any
+            for: 00:00:00
+    - condition: light.is_on
+      target:
+        entity_id: light.ceiling_lights
+      options:
+        behavior: any
+        for: 00:00:00
+  actions: []
+  mode: single
+- id: '1797528914960'
+  alias: Demo
+  description: 'Description of my **nice** automation.
+
+    `id: demo`'
+  triggers:
+  - trigger: time
+    at: '10:00:00'
+    id: my-id
+  conditions:
+  - condition: sun.is_night
+    options: {}
+  actions: []
+  mode: single

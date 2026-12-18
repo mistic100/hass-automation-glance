@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "frontend.system_data",
+  "data": {
+    "core": {
+      "onboarded_version": "2026.12.2",
+      "onboarded_date": "2026-12-13T16:32:51.834Z",
+      "default_panel": "dashboard-automations"
+    }
+  }
+}

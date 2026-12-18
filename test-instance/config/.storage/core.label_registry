@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "minor_version": 2,
+  "key": "core.label_registry",
+  "data": {
+    "labels": [
+      {
+        "color": "primary",
+        "description": null,
+        "icon": "mdi:ab-testing",
+        "label_id": "tag_1",
+        "name": "Test label",
+        "created_at": "2026-12-13T16:56:10.077655+00:00",
+        "modified_at": "2026-12-16T12:11:09.390083+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "input_number",
+  "data": {
+    "items": [
+      {
+        "id": "test_number",
+        "min": 0.0,
+        "max": 100.0,
+        "name": "Test number",
+        "step": 1.0,
+        "mode": "slider"
+      }
+    ]
+  }
+}
