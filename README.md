@@ -6,9 +6,8 @@ Home Assistant card to display details about automations.
 
 ## Features
 
-- Automation icon and name
+- Automation icon, name, labels, description
 - Toggle for automation activation
-- Automation description
 - List of triggers and conditions
 
 The following triggers are supported:
@@ -35,7 +34,7 @@ The following triggers are supported:
 > Purpose specific triggers are supported through a generic renderer which loads icons and translations from the backend. Not all options are supported yet.
 
 > [!NOTE]
-> `device` triggers are not translated
+> `device` triggers and triggers options are not translated
 
 
 ## Installation
@@ -76,11 +75,9 @@ entity:
   - automation.chauffage_sdb_off
   - automation.clim_chambre_on
   - automation.clim_chambre_off
+tap_action: edit
 showDescription: false
-showToggle: true
-showConditions: true
-showId: true
-showTooltip: true
+showTooltip: false
 ```
 
 ### Options
