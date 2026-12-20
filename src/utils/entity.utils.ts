@@ -154,7 +154,8 @@ export function unknownEntity(id: string): string {
  */
 export function entityLabel(hass: HomeAssistant, entityId: string) {
     return html`
-        <ha-label dense>
+        <ha-label dense data-entity-id=${entityId}>
+            <ha-ripple></ha-ripple>
             <ha-state-icon slot="icon" .hass=${hass} .stateObj=${hass.states[entityId]}></ha-state-icon>
             ${getEntityName(hass, entityId)}
         </ha-label>

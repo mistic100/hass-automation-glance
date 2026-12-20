@@ -29,6 +29,10 @@ class AbstractAutomationBadges extends LitElement {
             border-radius: var(--ha-card-border-radius, var(--ha-border-radius-lg));
         }
 
+        ha-label[data-entity-id] {
+            cursor: pointer;
+        }
+
         .trigger-id {
             position: absolute;
             top: -5px;
@@ -58,7 +62,11 @@ class AbstractAutomationBadges extends LitElement {
     @queryAll('ha-badge')
     private _badges!: NodeListOf<HTMLElement>;
 
-    updated() {
+    protected firstUpdated(): void {
+        this.updated();
+    }
+
+    protected updated() {
         // hack into shadow dom to tweak HaBadge style
         this._badges.forEach(haBadge => {
             const badge = haBadge.shadowRoot?.querySelector<HTMLElement>('.badge');
@@ -75,7 +83,7 @@ class AbstractAutomationBadges extends LitElement {
         });
     }
 
-    renderBadge(config: AutomationTrigger | AutomationCondition, id: string): ReturnType<typeof html> {
+    protected renderBadge(config: AutomationTrigger | AutomationCondition, id: string): ReturnType<typeof html> {
         const type: TYPE = config.trigger ? 'trigger' : 'condition';
 
         const data = MAPPERS[config[type]]
@@ -105,6 +113,7 @@ class AbstractAutomationBadges extends LitElement {
             <ha-badge
                 id=${badgeId}
                 .type="badge"
+                @click=${this._onClick}
             >
                 ${data.trigger && data.id && this.config.showId
                 ? html`<code class="trigger-id">${data.id.replace('generated-', '')}</code>`
@@ -121,7 +130,7 @@ class AbstractAutomationBadges extends LitElement {
 
                 <ha-icon slot="icon" .icon=${icon}></ha-icon>
 
-                ${this.renderTarget(data)}
+                ${this._renderTarget(data)}
 
                 ${content}
             </ha-badge>
@@ -134,7 +143,23 @@ class AbstractAutomationBadges extends LitElement {
         `;
     }
 
-    private renderTarget(data: AutomationTrigger | AutomationCondition) {
+    private _onClick(e: Event) {
+        const haLabel = e.composedPath().find(
+            (el) => el instanceof HTMLElement && el.tagName === 'HA-LABEL'
+        ) as HTMLElement;
+
+        if (haLabel?.dataset.entityId) {
+            this.dispatchEvent(
+                new CustomEvent('hass-more-info', {
+                    bubbles: true,
+                    composed: true,
+                    detail: { entityId: haLabel.dataset.entityId },
+                })
+            );
+        }
+    }
+
+    private _renderTarget(data: AutomationTrigger | AutomationCondition) {
         return [
             ...castArray(data.target?.area_id)
                 .map(areaId => this.hass.areas?.[areaId!] ?? { name: unknownEntity(areaId!) } as AreaRegistryEntry)
