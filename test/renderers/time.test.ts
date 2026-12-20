@@ -84,7 +84,8 @@ describe('renderTime', () => {
                 },
             }),
             `
-            <ha-label dense>
+            <ha-label dense data-entity-id=input_datetime.alarm>
+                <ha-ripple></ha-ripple>
                 <ha-state-icon slot="icon" .hass=[object Object] .stateObj=[object Object]></ha-state-icon>
                 Alarm time
             </ha-label>
@@ -116,12 +117,14 @@ describe('renderTime', () => {
             }),
             `
             After
-            <ha-label dense>
+            <ha-label dense data-entity-id=input_datetime.sunrise>
+                <ha-ripple></ha-ripple>
                 <ha-state-icon slot="icon" .hass=[object Object] .stateObj=[object Object]></ha-state-icon>
                 Sunrise time
             </ha-label>
             and Before
-            <ha-label dense>
+            <ha-label dense data-entity-id=input_datetime.sunset>
+                <ha-ripple></ha-ripple>
                 <ha-state-icon slot="icon" .hass=[object Object] .stateObj=[object Object]></ha-state-icon>
                 Sunset time
             </ha-label>

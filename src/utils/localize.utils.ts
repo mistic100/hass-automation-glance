@@ -47,7 +47,7 @@ export function localizeWeekday(hass: HomeAssistant, weekday: string): string {
         sun: 'sunday',
     }[weekday];
 
-    return hass.localize('ui.weekdays.' + key) ?? key;
+    return hass.localize('ui.weekdays.' + key);
 }
 
 export function localizeState(hass: HomeAssistant, state: string, entity: HassEntity): string {

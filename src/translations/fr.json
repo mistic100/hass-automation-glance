@@ -33,7 +33,7 @@
             "not.one": "Si la condition n'est pas satisfaite",
             "not.other": "Si aucune des {count} conditions n'est satisfaite",
             "or.one": "Si la condition est satisfaite",
-            "or.other": "Si l'une des {count} conditions"
+            "or.other": "Si l'une des {count} conditions est satisfaite"
         }
     }
 }
